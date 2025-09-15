@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GalibusinessImmobilier - Application de Caisse</title>
+    <link rel="stylesheet" href="style.css"> </head>
+<body>
+    <header class="header">
+        <div class="header-title">
+            <h1>GalibusinessImmobilier</h1>
+        </div>
+        <div class="header-info-right">
+            <p>Responsable: <input type="text" id="responsable-name" value="[Nom du Responsable par Défaut]"></p>
+            <p id="datetime"></p>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="sidebar">
+            <h2>Navigation</h2>
+            <ul>
+                <li><a href="#" class="nav-link active-link" data-target="employer-section">Employés</a></li>
+                <li><a href="#" class="nav-link" data-target="prime-section">Primes</a></li>
+                <li><a href="#" class="nav-link" data-target="journal-paie-section">Journal de Paie</a></li>
+                <li><a href="#" class="nav-link" data-target="bulletin-paie-section">Bulletin de Paie</a></li>
+                <li><a href="#" class="nav-link" data-target="company-info-section">Info Entreprise</a></li>
+                <li><a href="#" class="nav-link" data-target="bilan-section">Bilan Global</a></li>
+                <li><a href="#" class="nav-link" data-target="diagrammes-section">Diagrammes</a></li>
+                <li><a href="#" class="nav-link" data-target="rapports-section">Rapports</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <section id="employer-section" class="content-section active">
+                <h2>Formulaire Employé</h2>
+                <form id="employer-form" class="responsive-form">
+                    <h4>Informations Personnelles de l'Employé</h4>
+                    <p class="form-guidance">Veuillez renseigner les détails de l'employé.</p>
+                    <input type="hidden" id="employer-id" value="">
+
+                    <label for="employer-rapport-numero">Numéro de Rapport:</label>
+                    <input type="text" id="employer-rapport-numero" readonly> 
+                    
+                    <label for="employer-code-service">Code de Service:</label>
+                    <input type="text" id="employer-code-service" required>
+
+                    <label for="employer-nom">Noms & Prénoms:</label>
+                    <input type="text" id="employer-nom" required>
+
+                    <label for="employer-date-naissance">Date de Naissance:</label>
+                    <input type="date" id="employer-date-naissance" required>
+
+                    <label for="employer-lieu-naissance">Lieu de Naissance:</label>
+                    <input type="text" id="employer-lieu-naissance" required>
+
+                    <label for="employer-age">Age:</label>
+                    <input type="number" id="employer-age" readonly>
+
+                    <label for="employer-sexe">Sexe:</label>
+                    <select id="employer-sexe" required>
+                        <option value="">Sélectionner</option>
+                        <option value="Homme">Homme</option>
+                        <option value="Femme">Femme</option>
+                    </select>
+
+                    <label for="employer-situation-matrimoniale">Situation Matrimoniale:</label>
+                    <select id="employer-situation-matrimoniale" required>
+                        <option value="">Sélectionner</option>
+                        <option value="Célibataire">Célibataire</option>
+                        <option value="Marié(e)">Marié(e)</option>
+                        <option value="Divorcé(e)">Divorcé(e)</option>
+                        <option value="Veuf(ve)">Veuf(ve)</option>
+                    </select>
+
+                    <label for="employer-nombre-enfant">Nombre d'enfants:</label>
+                    <input type="number" id="employer-nombre-enfant" min="0" value="0" required>
+
+                    <h4>Coordonnées et Détails Professionnels</h4>
+                    <p class="form-guidance">Informations de contact et poste occupé.</p>
+                    <label for="employer-adresse">Adresse:</label>
+                    <input type="text" id="employer-adresse" required>
+
+                    <label for="employer-telephone">Téléphone:</label>
+                    <input type="tel" id="employer-telephone" required>
+                    
+                    <label for="employer-email">E-mail:</label>
+                    <input type="email" id="employer-email">
+
+                    <label for="employer-type-entreprise">Type d'entreprise:</label>
+                    <input type="text" id="employer-type-entreprise" required>
+
+                    <label for="employer-poste">Poste:</label>
+                    <input type="text" id="employer-poste" required>
+
+                    <label for="employer-point-vente">Point de Vente:</label>
+                    <input type="text" id="employer-point-vente" required>
+
+                    <label for="employer-salaire-base">Salaire de Base:</label>
+                    <input type="number" id="employer-salaire-base" step="0.01" required>
+
+                    <label for="employer-date-embauche">Date d'embauche:</label>
+                    <input type="date" id="employer-date-embauche" required>
+                    
+                    <label for="employer-photo">Photo:</label>
+                    <input type="file" id="employer-photo" accept="image/*">
+
+                    <button type="submit">Enregistrer Employé</button>
+                </form>
+
+                <h3>Tableau des Employés</h3>
+                <p class="form-guidance">Récapitulatif de tous les employés enregistrés.</p>
+                <table id="employer-table">
+                    <thead>
+                        <tr>
+                            <th>Numéro de Rapport</th>
+                            <th>Code de Service</th>
+                            <th>Noms & Prénoms</th>
+                            <th>Date & Lieu de Naissance</th>
+                            <th>Age</th>
+                            <th>Sexe</th>
+                            <th>Situation Matrimoniale</th>
+                            <th>Nombre d'enfants</th>
+                            <th>Adresse</th>
+                            <th>Téléphone</th>
+                            <th>E-mail</th>
+                            <th>Type d'entreprise</th>
+                            <th>Poste</th>
+                            <th>Point de Vente</th>
+                            <th>Salaire de Base</th>
+                            <th>Date d'embauche</th>
+                            <th>Ancienneté</th>
+                            <th>Photo</th>
+                            <th>Nom du Responsable</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="prime-section" class="content-section" style="display: none;">
+                <h2>Formulaire Prime</h2>
+                <form id="prime-form" class="responsive-form">
+                    <h4>Informations Générales de la Prime</h4>
+                    <p class="form-guidance">Saisissez les informations de base pour le calcul des primes.</p>
+                    <input type="hidden" id="prime-id" value="">
+                    <label for="prime-rapport-numero">Numéro de Rapport:</label>
+                    <input type="text" id="prime-rapport-numero" readonly> 
+                    
+                    <label for="prime-code-service">Code de Service:</label>
+                    <select id="prime-code-service" required>
+                        <option value="">Sélectionner un code</option>
+                    </select>
+
+                    <label for="prime-nom">Noms & Prénoms:</label>
+                    <input type="text" id="prime-nom" readonly required>
+
+                    <label for="prime-type-entreprise">Type d'entreprise:</label>
+                    <input type="text" id="prime-type-entreprise" readonly required>
+
+                    <label for="prime-anciennete">Ancienneté (années):</label>
+                    <input type="number" id="prime-anciennete" min="0" readonly required>
+
+                    <h4>Détails des Primes</h4>
+                    <p class="form-guidance">Montants des différentes primes (0 FCFA si non applicable).</p>
+                    <label for="prime-global">Prime Global (10% du Salaire de Base):</label>
+                    <input type="number" id="prime-global" min="0" step="0.01" readonly>
+
+                    <button type="submit">Enregistrer Prime</button>
+                </form>
+
+                <h3>Tableau des Primes</h3>
+                <p class="form-guidance">Historique et gestion des primes attribuées.</p>
+                <table id="prime-table">
+                    <thead>
+                        <tr>
+                            <th>Numéro de Rapport</th>
+                            <th>Code de Service</th>
+                            <th>Noms & Prénoms</th>
+                            <th>Type d'entreprise</th>
+                            <th>Ancienneté (années)</th>
+                            <th>Prime Global</th>
+                            <th>Nom du Responsable</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="journal-paie-section" class="content-section" style="display: none;">
+                <h2>Formulaire Journal de Paie</h2>
+                <form id="journal-paie-form" class="responsive-form">
+                    <h4>Informations Principales du Journal de Paie</h4>
+                    <p class="form-guidance">Enregistrez les détails de la paie pour un employé.</p>
+                    <input type="hidden" id="journal-paie-id" value="">
+
+                    <label for="journal-paie-rapport-numero">Numéro de Rapport:</label>
+                    <input type="text" id="journal-paie-rapport-numero" readonly> 
+                    
+                    <label for="journal-paie-code-service">Code de Service:</label>
+                    <select id="journal-paie-code-service" required>
+                        <option value="">Sélectionner un code</option>
+                    </select>
+
+                    <label for="journal-paie-nom">Noms & Prénoms:</label>
+                    <input type="text" id="journal-paie-nom" readonly required>
+
+                    <label for="journal-paie-type-entreprise">Type d'entreprise:</label>
+                    <input type="text" id="journal-paie-type-entreprise" readonly required>
+
+                    <label for="journal-paie-mois">Mois:</label>
+                    <select id="journal-paie-mois" required>
+                        <option value="">Sélectionner le Mois</option>
+                        <option value="Janvier">Janvier</option>
+                        <option value="Février">Février</option>
+                        <option value="Mars">Mars</option>
+                        <option value="Avril">Avril</option>
+                        <option value="Mai">Mai</option>
+                        <option value="Juin">Juin</option>
+                        <option value="Juillet">Juillet</option>
+                        <option value="Août">Août</option>
+                        <option value="Septembre">Septembre</option>
+                        <option value="Octobre">Octobre</option>
+                        <option value="Novembre">Novembre</option>
+                        <option value="Décembre">Décembre</option>
+                    </select>
+
+                    <label for="journal-paie-annee">Année:</label>
+                    <input type="number" id="journal-paie-annee" min="2000" max="2100" value="2025" required>
+
+                    <label for="journal-paie-salaire-base">Salaire de Base:</label>
+                    <input type="number" id="journal-paie-salaire-base" step="0.01" readonly required>
+
+                    <label for="journal-paie-gain-heures-supp">Gain Heures Supplémentaires:</label>
+                    <input type="number" id="journal-paie-gain-heures-supp" step="0.01" value="0">
+
+                    <label for="journal-paie-gain-prime">Gain Prime:</label>
+                    <input type="number" id="journal-paie-gain-prime" step="0.01" readonly value="0">
+
+                    <label for="journal-paie-salaire-net">Salaire Net:</label>
+                    <input type="number" id="journal-paie-salaire-net" step="0.01" readonly>
+                    <button type="submit">Enregistrer Journal de Paie</button>
+                </form>
+
+                <h3>Tableau du Journal de Paie</h3>
+                <p class="form-guidance">Historique des entrées du journal de paie.</p>
+                <table id="journal-paie-table">
+                    <thead>
+                        <tr>
+                            <th>Numéro de Rapport</th>
+                            <th>Code de Service</th>
+                            <th>Noms & Prénoms</th>
+                            <th>Type d'entreprise</th>
+                            <th>Mois</th>
+                            <th>Année</th>
+                            <th>Salaire de Base</th>
+                            <th>Gain Heures Supplémentaires</th>
+                            <th>Gain Prime</th>
+                            <th>Salaire Net</th>
+                            <th>Nom du Responsable</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="bulletin-paie-section" class="content-section" style="display: none;">
+                <h2>Formulaire Bulletin de Paie</h2>
+                <form id="bulletin-paie-form" class="responsive-form">
+                    <h4>Création d'un Bulletin de Paie</h4>
+                    <p class="form-guidance">Générez un bulletin de paie pour un employé.</p>
+                    <input type="hidden" id="bulletin-paie-id" value="">
+                    
+                    <label for="bulletin-paie-numero">Numéro de Bulletin de Paie:</label>
+                    <input type="text" id="bulletin-paie-numero" readonly> 
+                    
+                    <label for="bulletin-paie-code-service">Code de Service:</label>
+                    <select id="bulletin-paie-code-service" required>
+                        <option value="">Sélectionner un code</option>
+                    </select>
+                    
+                    <label for="bulletin-paie-mois">Mois:</label>
+                    <select id="bulletin-paie-mois" required>
+                        <option value="">Sélectionner le Mois</option>
+                        <option value="Janvier">Janvier</option>
+                        <option value="Février">Février</option>
+                        <option value="Mars">Mars</option>
+                        <option value="Avril">Avril</option>
+                        <option value="Mai">Mai</option>
+                        <option value="Juin">Juin</option>
+                        <option value="Juillet">Juillet</option>
+                        <option value="Août">Août</option>
+                        <option value="Septembre">Septembre</option>
+                        <option value="Octobre">Octobre</option>
+                        <option value="Novembre">Novembre</option>
+                        <option value="Décembre">Décembre</option>
+                    </select>
+
+                    <label for="bulletin-paie-annee">Année:</label>
+                    <input type="number" id="bulletin-paie-annee" min="2000" max="2100" value="2025" required>
+
+                    <label for="bulletin-paie-nom">Noms & Prénoms:</label>
+                    <input type="text" id="bulletin-paie-nom" readonly required>
+                    
+                    <label for="bulletin-paie-sexe">Sexe:</label>
+                    <input type="text" id="bulletin-paie-sexe" readonly>
+                    
+                    <label for="bulletin-paie-poste">Poste:</label>
+                    <input type="text" id="bulletin-paie-poste" readonly>
+                    
+                    <label for="bulletin-paie-point-vente">Point de Vente:</label>
+                    <input type="text" id="bulletin-paie-point-vente" readonly>
+                    
+                    <label for="bulletin-paie-gain-prime">Gain Prime:</label>
+                    <input type="number" id="bulletin-paie-gain-prime" step="0.01" readonly value="0">
+                    
+                    <label for="bulletin-paie-gain-heures-supp">Gain Heures Supplémentaires:</label>
+                    <input type="number" id="bulletin-paie-gain-heures-supp" step="0.01" readonly value="0">
+                    
+                    <label for="bulletin-paie-salaire-base">Salaire de Base:</label>
+                    <input type="number" id="bulletin-paie-salaire-base" step="0.01" readonly required>
+
+                    <label for="bulletin-paie-salaire-net">Salaire Net:</label>
+                    <input type="number" id="bulletin-paie-salaire-net" step="0.01" readonly required>
+
+                    <label for="bulletin-paie-photo">Photo de l'Employé:</label>
+                    <input type="file" id="bulletin-paie-photo" accept="image/*">
+                    <img id="bulletin-paie-photo-preview" src="#" alt="Photo de l'employé" style="max-width: 100px; max-height: 100px; display: none; margin-top: 10px;">
+
+                    <button type="button" id="generer-bulletin">Générer Bulletin de Paie</button>
+                    <button type="button" id="imprimer-bulletin" style="display: none;">Imprimer Bulletin de Paie</button>
+                </form>
+
+                <h3>Tableau des Bulletins de Paie</h3>
+                <p class="form-guidance">Liste des bulletins de paie générés.</p>
+                <table id="bulletin-paie-table">
+                    <thead>
+                        <tr>
+                            <th>Numéro</th>
+                            <th>Mois</th>
+                            <th>Année</th>
+                            <th>Code de Service</th>
+                            <th>Noms & Prénoms</th>
+                            <th>Sexe</th>
+                            <th>Point de Vente</th>
+                            <th>Poste</th>
+                            <th>Gain Prime</th>
+                            <th>Gain Heures Suppl.</th>
+                            <th>Salaire de Base</th>
+                            <th>Salaire Net</th>
+                            <th>Photo</th>
+                            <th>Nom du Responsable</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="company-info-section" class="content-section" style="display: none;">
+                <h2>Informations de l'Entreprise</h2>
+                <form id="company-info-form" class="responsive-form">
+                    <h4>Coordonnées Générales de l'Entreprise</h4>
+                    <p class="form-guidance">Veuillez renseigner les informations de contact et de l'entreprise.</p>
+                    <input type="hidden" id="company-info-id" value="">
+
+                    <label for="company-email">E-mail de l'Entreprise:</label>
+                    <input type="email" id="company-email" required>
+
+                    <label for="company-telephone">Téléphone de l'Entreprise:</label>
+                    <input type="tel" id="company-telephone" required>
+
+                    <label for="company-adresse">Adresse de l'Entreprise:</label>
+                    <input type="text" id="company-adresse" required>
+
+                    <label for="company-type-entreprise">Type d'Entreprise:</label>
+                    <input type="text" id="company-type-entreprise" required>
+
+                    <label for="company-date-debut-conge-standard">Date Début de Congé (Standard):</label>
+                    <input type="date" id="company-date-debut-conge-standard">
+
+                    <label for="company-date-fin-conge-standard">Date Fin de Congé (Standard):</label>
+                    <input type="date" id="company-date-fin-conge-standard" readonly>
+                </form>
+
+                <h3>Informations Actuelles de l'Entreprise</h3>
+                <div id="company-info-display">
+                    <p><strong>E-mail:</strong> <span id="display-company-email">N/A</span></p>
+                    <p><strong>Téléphone:</strong> <span id="display-company-telephone">N/A</span></p>
+                    <p><strong>Adresse:</strong> <span id="display-company-adresse">N/A</span></p>
+                    <p><strong>Type d'Entreprise:</strong> <span id="display-company-type-entreprise">N/A</span></p>
+                    <p><strong>Date Début Congé (Standard):</strong> <span id="display-company-date-debut-conge-standard">N/A</span></p>
+                    <p><strong>Date Fin Congé (Standard):</strong> <span id="display-company-date-fin-conge-standard">N/A</span></p>
+                    <button class="edit-button" id="edit-company-info">Modifier</button>
+                </div>
+            </section>
+
+
+            <section id="bilan-section" class="content-section" style="display: none;">
+                <h2>Bilan Global</h2>
+                <h4>Options de Bilan</h4>
+                <p class="form-guidance">Choisissez la période ou le type de bilan à consulter.</p>
+                <div class="bilan-filters responsive-form">
+                    <label for="bilan-mois">Mois:</label>
+                    <select id="bilan-mois">
+                        <option value="">Tous les Mois</option>
+                        <option value="Janvier">Janvier</option>
+                        <option value="Février">Février</option>
+                        <option value="Mars">Mars</option>
+                        <option value="Avril">Avril</option>
+                        <option value="Mai">Mai</option>
+                        <option value="Juin">Juin</option>
+                        <option value="Juillet">Juillet</option>
+                        <option value="Août">Août</option>
+                        <option value="Septembre">Septembre</option>
+                        <option value="Octobre">Octobre</option>
+                        <option value="Novembre">Novembre</option>
+                        <option value="Décembre">Décembre</option>
+                    </select>
+
+                    <label for="bilan-annee">Année:</label>
+                    <input type="number" id="bilan-annee" min="2000" max="2100" value="2025">
+
+                    <label for="bilan-type-entreprise">Type d'Entreprise (Masse Salariale):</label>
+                    <select id="bilan-type-entreprise">
+                        <option value="">Laisser vide pour global</option>
+                        <option value="SARL">SARL</option>
+                        <option value="EURL">EURL</option>
+                        <option value="SA">SA</option>
+                        <option value="Association">Association</option>
+                        <option value="Indépendant">Indépendant</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+                <button id="generer-bilan">Générer Bilan</button>
+
+                <div id="bilan-results">
+                    <h4>Résumé Financier</h4>
+                    <p class="form-guidance">Aperçu rapide des totaux.</p>
+                    <p>Masse Salariale Brute Totale: <span id="total-masse-salariale-brute">0</span></p>
+                    <p>Total Gains Primes: <span id="total-gains-primes">0</span></p>
+                    <p>Total Heures Supplémentaires: <span id="total-heures-supp">0</span></p>
+                    <p>Masse Salariale Nette Totale: <span id="total-masse-salariale-nette">0</span></p>
+                    <p>Masse Salariale par Type d'Entreprise: <span id="masse-salariale-par-type">N/A</span></p>
+                </div>
+
+                <div class="charts-container">
+                    <h4>Graphiques du Bilan</h4>
+                    <p class="form-guidance">Représentation visuelle des données salariales.</p>
+                    <div class="chart-item">
+                        <h3>Masse Salariale Nette Globale</h3>
+                        <canvas id="masseSalarialeNetGlobalChart"></canvas>
+                    </div>
+                    <div class="chart-item">
+                        <h3>Masse Salariale par Type d'Entreprise</h3>
+                        <canvas id="masseSalarialeParTypeChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="diagrammes-section" class="content-section" style="display: none;">
+                <h2>Diagrammes</h2>
+                <h4>Visualisations Complémentaires</h4>
+                <p class="form-guidance">Graphiques détaillés pour une meilleure analyse.</p>
+                <div id="diagrams-print-area" class="charts-container">
+                    <div class="chart-item">
+                        <h3>Répartition des Sexes Employés</h3>
+                        <canvas id="sexeRepartitionChart"></canvas>
+                    </div>
+                    <div class="chart-item">
+                        <h3>Distribution des Postes</h3>
+                        <canvas id="posteDistributionChart"></canvas>
+                    </div>
+                    <div class="chart-item">
+                        <h3>Répartition par Situation Matrimoniale</h3>
+                        <canvas id="situationMatrimonialeChart"></canvas>
+                    </div>
+                    <div class="chart-item">
+                        <h3>Salaires de Base par Type d'Entreprise</h3>
+                        <canvas id="salaireBaseParTypeChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="rapports-section" class="content-section" style="display: none;">
+                <h2>Rapports</h2>
+                <h4>Gestion des Rapports Générés</h4>
+                <p class="form-guidance">Affichez et imprimez les rapports de paie.</p>
+                <div class="responsive-form">
+                    <label for="rapport-numero-select">Numéro de Rapport:</label>
+                    <select id="rapport-numero-select">
+                        <option value="">Sélectionner un numéro de rapport</option>
+                        </select>
+                    <button id="afficher-rapport">Afficher Rapport</button>
+                    <button id="imprimer-rapport" style="display: none;">Imprimer Rapport</button>
+                </div>
+                <div id="rapport-content-preview">
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script> </body>
+</html>

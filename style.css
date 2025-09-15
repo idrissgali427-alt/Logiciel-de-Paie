@@ -1,0 +1,438 @@
+/* General Body and Layout */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f7f6;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    display: flex;
+    flex-grow: 1;
+}
+
+/* Header Styling */
+.header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: 1.8em;
+}
+
+.header-info-right {
+    text-align: right;
+    font-size: 0.9em;
+}
+
+.header-info-right input[type="text"] {
+    background-color: #34495e;
+    color: white;
+    border: none;
+    padding: 5px 8px;
+    border-radius: 4px;
+    width: 150px;
+    text-align: right;
+    font-size: 0.9em;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    width: 220px;
+    background-color: #34495e;
+    color: white;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.sidebar h2 {
+    margin-top: 0;
+    color: #ecf0f1;
+    font-size: 1.5em;
+    margin-bottom: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+}
+
+.sidebar ul li {
+    margin-bottom: 10px;
+}
+
+.sidebar ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 12px 15px;
+    display: block;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-size: 1.1em;
+}
+
+.sidebar ul li a:hover {
+    background-color: #4a627a;
+    transform: translateX(5px);
+}
+
+.sidebar ul li a.active-link {
+    background-color: #1abc9c;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Main Content Area */
+.content {
+    flex-grow: 1;
+    padding: 20px 30px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    margin: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.content-section {
+    margin-bottom: 40px;
+    padding: 25px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background-color: #fdfdfd;
+}
+
+.content-section h2 {
+    color: #2c3e50;
+    border-bottom: 2px solid #1abc9c;
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+    font-size: 2em;
+}
+
+.content-section h3 {
+    color: #34495e;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    font-size: 1.6em;
+}
+
+.content-section h4 {
+    color: #4a627a;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    font-size: 1.3em;
+}
+
+/* Form Styling - MODIFIED FOR SHORTER FIELDS */
+.responsive-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    background-color: #fdfdfd;
+    border-radius: 8px;
+    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+    /* Center the form within its container if it's narrower */
+    align-items: flex-start; /* Align items to the start, not center */
+}
+
+.responsive-form > div {
+    display: flex;
+    flex-direction: column;
+}
+
+.responsive-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.responsive-form input[type="text"],
+.responsive-form input[type="number"],
+.responsive-form input[type="date"],
+.responsive-form input[type="tel"],
+.responsive-form input[type="email"],
+.responsive-form select,
+.responsive-form input[type="file"] {
+    width: 300px; /* Reduced fixed width for most inputs */
+    max-width: 100%; /* Ensures it doesn't overflow on smaller screens */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+/* Adjust span for titles and guidance in forms */
+.responsive-form h4, .responsive-form p.form-guidance {
+    margin-bottom: 20px;
+    width: 100%; /* These elements should still take full width */
+}
+
+.responsive-form button {
+    background-color: #1abc9c;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    width: fit-content;
+    margin-top: 15px;
+    align-self: flex-start;
+}
+
+.responsive-form button:hover {
+    background-color: #16a085;
+    transform: translateY(-2px);
+}
+
+.responsive-form input[readonly],
+.responsive-form select[readonly] {
+    background-color: #e9ecef;
+    cursor: not-allowed;
+}
+
+.form-guidance {
+    font-style: italic;
+    color: #777;
+    margin-bottom: 20px;
+}
+
+/* Table Styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+table thead {
+    background-color: #34495e;
+    color: white;
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    word-wrap: break-word;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+table tbody tr:hover {
+    background-color: #e2e2e2;
+}
+
+table .actions-column {
+    white-space: nowrap;
+}
+
+table button {
+    background-color: #f39c12;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+    margin-right: 5px;
+    transition: background-color 0.3s ease;
+}
+
+table button.delete-button {
+    background-color: #e74c3c;
+}
+
+table button:hover {
+    opacity: 0.9;
+}
+
+/* Company Info Display */
+#company-info-display {
+    background-color: #f8f8f8;
+    border: 1px solid #e0e0e0;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+#company-info-display p {
+    margin: 10px 0;
+    font-size: 1.1em;
+}
+
+#company-info-display strong {
+    color: #2c3e50;
+}
+
+#company-info-display .edit-button {
+    background-color: #3498db;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    margin-top: 15px;
+    transition: background-color 0.3s ease;
+}
+
+#company-info-display .edit-button:hover {
+    background-color: #2980b9;
+}
+
+/* Chart Container Styling */
+.charts-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.chart-item {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    flex: 1 1 calc(50% - 30px);
+    min-width: 300px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.chart-item h3 {
+    color: #2c3e50;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.4em;
+}
+
+/* Print Specific Styles for Charts and Reports */
+@media print {
+    body {
+        background-color: white;
+    }
+    .header, .sidebar, .nav-link, button, .form-guidance, .actions-column {
+        display: none !important;
+    }
+    .container {
+        flex-direction: column;
+        margin: 0;
+        padding: 0;
+    }
+    .content {
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border: none;
+    }
+    .content-section {
+        border: none;
+        padding: 0;
+        margin-bottom: 20px;
+    }
+    table {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+    table th, table td {
+        border: 1px solid #ddd;
+        font-size: 0.85em;
+        padding: 8px;
+    }
+    .charts-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .chart-item {
+        flex: none;
+        width: 100%;
+        box-shadow: none;
+        border: 1px solid #e0e0e0;
+        padding: 15px;
+    }
+    #rapport-content-preview {
+        padding: 0;
+        border: none;
+        box-shadow: none;
+    }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 15px;
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .sidebar ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .sidebar ul li {
+        margin: 5px 10px;
+    }
+
+    .sidebar ul li a {
+        padding: 8px 12px;
+        font-size: 0.9em;
+    }
+
+    .content {
+        margin: 15px;
+        padding: 15px;
+    }
+
+    .responsive-form input,
+    .responsive-form select,
+    .responsive-form button {
+        width: 100%; /* On small screens, keep them full width */
+        max-width: none; /* Override fixed width */
+        margin-bottom: 10px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .chart-item {
+        flex: 1 1 100%;
+    }
+}
